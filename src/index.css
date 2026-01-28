@@ -1,0 +1,318 @@
+/* Pulsing recording indicator */
+.recording-indicator {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff5252;
+  margin-right: 8px;
+  box-shadow: 0 0 0 0 rgba(255,82,82,0.7);
+  animation: pulse-recording 1.2s infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse-recording {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255,82,82,0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255,82,82,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255,82,82,0);
+  }
+}
+body {
+  /* Audio import area styles */
+  .import-audio-area {
+    margin: 18px auto 10px auto;
+    padding: 18px 16px 12px 16px;
+    background: #181818;
+    border: 2px dashed #444;
+    border-radius: 10px;
+    text-align: center;
+    color: #bbb;
+    max-width: 420px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .import-audio-area.dragover {
+    border-color: #4a90e2;
+    background: #232a3a;
+    color: #e0e0e0;
+  }
+  #import-audio-btn {
+    margin-top: 10px;
+    background: #357abd;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+  }
+  #import-audio-btn:hover {
+    background: #285a8c;
+  }
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: auto;
+  max-width: 38rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: black;
+  color: #e0e0e0;
+}
+
+/* Microphone selector styles */
+#micSelect {
+  background: #222;
+  color: #e0e0e0;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 1em;
+  margin-left: 4px;
+  margin-right: 4px;
+  min-width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+#micSelect:focus {
+  border-color: #4a90e2;
+}
+label[for="micSelect"] {
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-right: 8px;
+}
+
+h1, h3 {
+  text-align: center;
+  width: 100%;
+  margin: 0.5em 0;
+}
+
+/* Recording controls */
+body > div:first-of-type {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#startBtn {
+  background-color: green;
+  color: white;
+}
+
+#startBtn:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+#stopBtn {
+  background-color: #ff5252;
+  color: white;
+}
+
+#stopBtn:hover:not(:disabled) {
+  background-color: #e04545;
+}
+
+#pauseBtn {
+  background-color: #ff9800;
+  color: white;
+}
+
+#pauseBtn:hover:not(:disabled) {
+  background-color: #f57c00;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto 20px;
+  background: #333;
+  border-radius: 8px;
+}
+
+/* Hidden sections - initially hidden until recording is done */
+.hidden-section {
+  display: none;
+  width: 100%;
+}
+
+.hidden-section.visible {
+  display: block;
+}
+
+section {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+#playback-section {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  color: #e0e0e0;
+}
+
+#playback-status {
+  padding: 15px;
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+  display: none;
+}
+
+#playback-status.visible {
+  display: block;
+}
+
+#playback-controls {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  background: #2a2a2a;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#playback-controls.visible {
+  display: flex;
+}
+
+/* Progress bar container */
+#progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#progress-bar {
+  flex: 1;
+  height: 8px;
+  cursor: pointer;
+  accent-color: #4a90e2;
+}
+
+#current-time, #duration {
+  font-size: 12px;
+  font-family: monospace;
+  min-width: 40px;
+  color: #e0e0e0;
+}
+
+/* Controls row */
+#controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+#custom-play-btn {
+  background-color: #4CAF50;
+  color: white;
+  min-width: 100px;
+}
+
+#custom-play-btn:hover {
+  background-color: #45a049;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-group label {
+  font-size: 11px;
+  color: #aaa;
+}
+
+#speed-select {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #333;
+  color: #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#volume-slider {
+  width: 80px;
+  cursor: pointer;
+  accent-color: #4a90e2;
+}
+
+#download-audio-btn {
+  background-color: #607d8b;
+  color: white;
+}
+
+#download-audio-btn:hover {
+  background-color: #546e7a;
+}
+
+#transcript-box {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  background: #2a2a2a;
+  padding: 15px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-family: monospace;
+  margin-bottom: 10px;
+  color: #e0e0e0;
+}
+
+#transcript-section {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  color: #e0e0e0;
+}
+
+#downloadBtn {
+  margin: 15px auto;
+  background-color: #607d8b;
+  color: white;
+}
+
+#downloadBtn:hover {
+  background-color: #546e7a;
+}
